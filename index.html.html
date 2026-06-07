@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Kkulcha Hhouse Cafe – Pure Veg | Howrah</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Cormorant+Garamond:wght@300;400;600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --gold:#C9A84C;
+  --gold-light:#E8C97A;
+  --gold-pale:#F5E6B8;
+  --deep:#0B2A1A;
+  --deep2:#0F3520;
+  --mid:#1A5233;
+  --cream:#FDF6E3;
+  --cream2:#F9EDD0;
+  --text:#2C1A0A;
+  --text-muted:#6B5340;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Jost',sans-serif;background:var(--cream);color:var(--text);overflow-x:hidden}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:0 2rem;display:flex;align-items:center;justify-content:space-between;height:64px;background:rgba(11,42,26,0.96);backdrop-filter:blur(12px);border-bottom:1px solid rgba(201,168,76,0.3)}
+.nav-logo{font-family:'Playfair Display',serif;color:var(--gold);font-size:1.1rem;letter-spacing:0.05em}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{color:rgba(245,230,184,0.8);text-decoration:none;font-size:0.8rem;letter-spacing:0.12em;text-transform:uppercase;font-weight:500;transition:color 0.2s}
+.nav-links a:hover{color:var(--gold)}
+.nav-cta{background:var(--gold);color:var(--deep);padding:0.45rem 1.2rem;border-radius:2px;font-size:0.75rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;text-decoration:none;transition:background 0.2s}
+.nav-cta:hover{background:var(--gold-light)}
+
+/* HERO */
+.hero{min-height:100vh;background:var(--deep);position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:
+  radial-gradient(ellipse 80% 60% at 50% 40%, rgba(201,168,76,0.08) 0%, transparent 60%),
+  radial-gradient(ellipse 40% 40% at 20% 80%, rgba(26,82,51,0.5) 0%, transparent 50%),
+  radial-gradient(ellipse 40% 40% at 80% 20%, rgba(26,82,51,0.4) 0%, transparent 50%);
+}
+.hero-pattern{position:absolute;inset:0;opacity:0.04;background-image:repeating-linear-gradient(45deg,var(--gold) 0,var(--gold) 1px,transparent 0,transparent 50%);background-size:20px 20px}
+.hero-arch{position:absolute;top:0;left:50%;transform:translateX(-50%);width:600px;height:300px;border:1px solid rgba(201,168,76,0.15);border-radius:0 0 300px 300px;border-top:none}
+.hero-arch2{position:absolute;top:0;left:50%;transform:translateX(-50%);width:400px;height:200px;border:1px solid rgba(201,168,76,0.1);border-radius:0 0 200px 200px;border-top:none}
+.hero-content{position:relative;text-align:center;padding:2rem}
+.hero-badge{display:inline-block;border:1px solid rgba(201,168,76,0.5);color:var(--gold-light);font-size:0.7rem;letter-spacing:0.25em;text-transform:uppercase;padding:0.4rem 1.2rem;margin-bottom:2rem;font-family:'Jost',sans-serif;font-weight:500}
+.hero-title{font-family:'Playfair Display',serif;font-size:clamp(3rem,8vw,7rem);font-weight:900;line-height:0.9;color:var(--cream);margin-bottom:0.3rem}
+.hero-title span{color:var(--gold);display:block;font-style:italic;font-size:0.7em}
+.hero-subtitle{font-family:'Cormorant Garamond',serif;color:rgba(245,230,184,0.6);font-size:1.2rem;letter-spacing:0.15em;margin:1.5rem 0 2.5rem;font-weight:300}
+.hero-divider{width:80px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:0 auto 2.5rem}
+.hero-stats{display:flex;gap:3rem;justify-content:center;margin-bottom:3rem}
+.hero-stat .num{font-family:'Playfair Display',serif;font-size:2rem;color:var(--gold);font-weight:700}
+.hero-stat .label{font-size:0.7rem;color:rgba(245,230,184,0.5);letter-spacing:0.15em;text-transform:uppercase;margin-top:2px}
+.hero-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+.btn-primary{background:var(--gold);color:var(--deep);padding:0.8rem 2rem;font-size:0.8rem;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;text-decoration:none;transition:all 0.2s;border-radius:2px}
+.btn-primary:hover{background:var(--gold-light);transform:translateY(-1px)}
+.btn-outline{border:1px solid rgba(201,168,76,0.5);color:var(--gold-light);padding:0.8rem 2rem;font-size:0.8rem;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;text-decoration:none;transition:all 0.2s;border-radius:2px}
+.btn-outline:hover{border-color:var(--gold);color:var(--gold);transform:translateY(-1px)}
+.hero-scroll{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:0.5rem;color:rgba(245,230,184,0.3);font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase}
+.scroll-line{width:1px;height:50px;background:linear-gradient(var(--gold),transparent);animation:scrollpulse 2s ease-in-out infinite}
+@keyframes scrollpulse{0%,100%{opacity:0.3}50%{opacity:1}}
+
+/* INFO STRIP */
+.info-strip{background:var(--mid);padding:1rem 2rem;display:flex;justify-content:center;gap:3rem;flex-wrap:wrap;border-bottom:1px solid rgba(201,168,76,0.2)}
+.info-item{display:flex;align-items:center;gap:0.5rem;color:rgba(245,230,184,0.7);font-size:0.78rem;letter-spacing:0.05em}
+.info-item svg{width:14px;height:14px;color:var(--gold);flex-shrink:0}
+.info-item strong{color:var(--gold-light)}
+
+/* SECTION COMMONS */
+section{padding:6rem 2rem}
+.section-eyebrow{font-size:0.7rem;letter-spacing:0.3em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:0.8rem;font-family:'Jost',sans-serif}
+.section-title{font-family:'Playfair Display',serif;font-size:clamp(2rem,4vw,3.2rem);font-weight:700;line-height:1.1;color:var(--deep)}
+.section-title em{color:var(--gold);font-style:italic}
+.section-divider{width:60px;height:2px;background:linear-gradient(90deg,var(--gold),transparent);margin:1.2rem 0 2rem}
+.container{max-width:1200px;margin:0 auto}
+
+/* ABOUT */
+.about{background:var(--cream2)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
+.about-text p{color:var(--text-muted);line-height:1.9;font-size:1rem;margin-bottom:1.2rem;font-family:'Cormorant Garamond',serif;font-size:1.15rem;font-weight:400}
+.about-features{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:2rem}
+.feat{background:white;border:1px solid rgba(201,168,76,0.2);padding:1.2rem;border-radius:4px}
+.feat-icon{font-size:1.5rem;margin-bottom:0.5rem}
+.feat-title{font-size:0.8rem;font-weight:600;letter-spacing:0.05em;text-transform:uppercase;color:var(--deep);margin-bottom:0.3rem}
+.feat-desc{font-size:0.8rem;color:var(--text-muted);line-height:1.5}
+.about-visual{position:relative}
+.about-card{background:var(--deep);border-radius:6px;padding:2.5rem;color:var(--cream);position:relative;overflow:hidden}
+.about-card::before{content:'';position:absolute;top:-30px;right:-30px;width:150px;height:150px;border:1px solid rgba(201,168,76,0.2);border-radius:50%}
+.about-card::after{content:'';position:absolute;bottom:-20px;left:-20px;width:100px;height:100px;border:1px solid rgba(201,168,76,0.15);border-radius:50%}
+.about-card-title{font-family:'Playfair Display',serif;font-size:1.8rem;color:var(--gold);margin-bottom:1.5rem;font-style:italic}
+.review-highlight{border-left:2px solid var(--gold);padding-left:1rem;margin-bottom:1.2rem;font-family:'Cormorant Garamond',serif;font-size:1.05rem;line-height:1.7;color:rgba(245,230,184,0.8)}
+.review-author{font-size:0.75rem;color:rgba(201,168,76,0.7);letter-spacing:0.1em;text-transform:uppercase;margin-top:0.3rem}
+
+/* MENU */
+.menu{background:var(--deep)}
+.menu .section-title{color:var(--cream)}
+.menu .section-eyebrow{color:var(--gold)}
+.menu-header{text-align:center;margin-bottom:3rem}
+.menu-header .section-divider{margin:1.2rem auto 0}
+.menu-tabs{display:flex;flex-wrap:wrap;gap:0.5rem;justify-content:center;margin-bottom:3rem}
+.tab{padding:0.5rem 1.2rem;border:1px solid rgba(201,168,76,0.3);color:rgba(245,230,184,0.6);font-size:0.75rem;letter-spacing:0.1em;text-transform:uppercase;cursor:pointer;transition:all 0.2s;background:transparent;border-radius:2px;font-family:'Jost',sans-serif;font-weight:500}
+.tab:hover,.tab.active{background:var(--gold);color:var(--deep);border-color:var(--gold)}
+.menu-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1px;background:rgba(201,168,76,0.1)}
+.menu-category{display:none;grid-column:1/-1}
+.menu-category.active{display:contents}
+.menu-item{background:rgba(15,53,32,0.6);padding:1.2rem 1.5rem;display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;transition:background 0.2s;border-bottom:1px solid rgba(201,168,76,0.08)}
+.menu-item:hover{background:rgba(26,82,51,0.8)}
+.item-name{font-size:0.9rem;color:var(--cream2);font-weight:500;line-height:1.4}
+.item-desc{font-size:0.75rem;color:rgba(245,230,184,0.4);margin-top:0.2rem;font-family:'Cormorant Garamond',serif}
+.item-price{font-family:'Playfair Display',serif;color:var(--gold);font-size:1rem;font-weight:700;white-space:nowrap}
+.menu-section-label{background:rgba(201,168,76,0.1);border-left:3px solid var(--gold);padding:0.8rem 1.5rem;font-size:0.7rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);font-weight:600;grid-column:1/-1}
+.all-price-badge{display:inline-block;background:rgba(201,168,76,0.15);color:var(--gold-light);font-size:0.7rem;padding:0.2rem 0.6rem;border-radius:2px;margin-left:0.5rem;letter-spacing:0.05em}
+
+/* SPECIALS */
+.specials{background:var(--cream2)}
+.combos-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem;margin-top:2rem}
+.combo-card{background:white;border:1px solid rgba(201,168,76,0.25);border-radius:6px;overflow:hidden;transition:transform 0.2s,box-shadow 0.2s}
+.combo-card:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(201,168,76,0.1)}
+.combo-header{background:var(--deep);padding:1.2rem 1.5rem;display:flex;justify-content:space-between;align-items:center}
+.combo-name{font-family:'Playfair Display',serif;color:var(--gold);font-size:1.1rem}
+.combo-price{color:var(--gold-light);font-size:0.9rem;font-weight:600}
+.combo-body{padding:1.2rem 1.5rem}
+.combo-items{list-style:none}
+.combo-items li{font-size:0.85rem;color:var(--text-muted);padding:0.3rem 0;border-bottom:1px dashed rgba(0,0,0,0.06);display:flex;align-items:center;gap:0.5rem}
+.combo-items li::before{content:'';width:4px;height:4px;background:var(--gold);border-radius:50%;flex-shrink:0}
+
+/* REVIEWS */
+.reviews-section{background:var(--deep2)}
+.reviews-section .section-title{color:var(--cream)}
+.reviews-section .section-eyebrow{color:var(--gold)}
+.reviews-header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:3rem;flex-wrap:wrap;gap:1rem}
+.overall-rating{display:flex;align-items:center;gap:1.5rem}
+.rating-big{font-family:'Playfair Display',serif;font-size:4rem;color:var(--gold);font-weight:900;line-height:1}
+.rating-details .stars{color:var(--gold);font-size:1.2rem;letter-spacing:2px}
+.rating-details .count{color:rgba(245,230,184,0.5);font-size:0.8rem;margin-top:0.3rem}
+.reviews-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:1.5rem}
+.review-card{background:rgba(15,53,32,0.5);border:1px solid rgba(201,168,76,0.12);border-radius:6px;padding:1.5rem;transition:border-color 0.2s}
+.review-card:hover{border-color:rgba(201,168,76,0.3)}
+.review-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1rem}
+.reviewer-name{color:var(--cream2);font-weight:600;font-size:0.9rem}
+.reviewer-meta{color:rgba(245,230,184,0.4);font-size:0.75rem;margin-top:0.2rem}
+.review-stars{color:var(--gold);font-size:0.85rem;letter-spacing:1px}
+.review-text{color:rgba(245,230,184,0.7);font-size:0.875rem;line-height:1.7;font-family:'Cormorant Garamond',serif;font-size:1rem}
+.review-tag{display:inline-block;background:rgba(201,168,76,0.1);color:rgba(201,168,76,0.8);font-size:0.65rem;padding:0.2rem 0.6rem;border-radius:2px;margin-top:0.8rem;letter-spacing:0.05em;text-transform:uppercase}
+
+/* HOOKAH */
+.hookah-section{background:var(--deep);padding:5rem 2rem;text-align:center;position:relative;overflow:hidden}
+.hookah-bg{position:absolute;inset:0;background:radial-gradient(ellipse 60% 60% at 50% 50%,rgba(201,168,76,0.06) 0%,transparent 70%)}
+.hookah-content{position:relative;max-width:700px;margin:0 auto}
+.hookah-section .section-eyebrow{color:var(--gold)}
+.hookah-section .section-title{color:var(--cream);font-size:clamp(2rem,5vw,3.5rem);margin-bottom:1rem}
+.hookah-section p{color:rgba(245,230,184,0.6);font-family:'Cormorant Garamond',serif;font-size:1.2rem;line-height:1.8;margin-bottom:2rem}
+.hookah-tags{display:flex;flex-wrap:wrap;gap:0.6rem;justify-content:center}
+.hookah-tag{border:1px solid rgba(201,168,76,0.3);color:rgba(201,168,76,0.8);padding:0.4rem 1rem;font-size:0.75rem;letter-spacing:0.1em;border-radius:2px}
+
+/* CONTACT */
+.contact{background:var(--cream2)}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start}
+.contact-info{display:flex;flex-direction:column;gap:1.5rem;margin-top:2rem}
+.contact-item{display:flex;gap:1rem;align-items:flex-start}
+.contact-icon{width:40px;height:40px;background:var(--deep);border-radius:4px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.contact-icon svg{width:18px;height:18px;color:var(--gold)}
+.contact-label{font-size:0.7rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--text-muted);font-weight:600;margin-bottom:0.3rem}
+.contact-value{color:var(--deep);font-size:0.95rem;line-height:1.5}
+.map-placeholder{background:var(--deep);border-radius:6px;overflow:hidden;height:320px;display:flex;align-items:center;justify-content:center;position:relative}
+.map-inner{text-align:center;color:var(--gold)}
+.map-inner svg{width:32px;height:32px;margin-bottom:1rem}
+.map-inner p{color:rgba(245,230,184,0.6);font-size:0.85rem;line-height:1.6}
+.map-inner a{color:var(--gold);text-decoration:none;font-size:0.8rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;display:inline-block;margin-top:1rem;border-bottom:1px solid rgba(201,168,76,0.4);padding-bottom:2px}
+
+/* FOOTER */
+footer{background:var(--deep);padding:3rem 2rem 1.5rem;text-align:center}
+.footer-logo{font-family:'Playfair Display',serif;color:var(--gold);font-size:1.5rem;margin-bottom:0.5rem}
+.footer-tagline{color:rgba(245,230,184,0.4);font-size:0.8rem;letter-spacing:0.15em;text-transform:uppercase;margin-bottom:2rem}
+.footer-links{display:flex;gap:2rem;justify-content:center;flex-wrap:wrap;margin-bottom:2rem}
+.footer-links a{color:rgba(245,230,184,0.5);text-decoration:none;font-size:0.8rem;letter-spacing:0.1em;text-transform:uppercase;transition:color 0.2s}
+.footer-links a:hover{color:var(--gold)}
+.footer-divider{width:100%;height:1px;background:rgba(201,168,76,0.1);margin-bottom:1.5rem}
+.footer-copy{color:rgba(245,230,184,0.25);font-size:0.75rem;letter-spacing:0.05em}
+.pure-veg-badge{display:inline-flex;align-items:center;gap:0.4rem;background:rgba(26,160,80,0.15);border:1px solid rgba(26,160,80,0.3);color:#4ade80;padding:0.3rem 0.8rem;border-radius:2px;font-size:0.7rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:1.5rem}
+.veg-dot{width:8px;height:8px;background:#4ade80;border-radius:50%}
+
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.hero-content>*{animation:fadeUp 0.8s ease both}
+.hero-badge{animation-delay:0.1s}
+.hero-title{animation-delay:0.2s}
+.hero-subtitle{animation-delay:0.3s}
+.hero-divider{animation-delay:0.4s}
+.hero-stats{animation-delay:0.5s}
+.hero-btns{animation-delay:0.6s}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  .nav-links{display:none}
+  .about-grid,.contact-grid{grid-template-columns:1fr}
+  .hero-stats{gap:1.5rem}
+  .reviews-header{flex-direction:column}
+  .info-strip{gap:1rem}
+  section{padding:4rem 1.2rem}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">KKulcha HHouse</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#specials">Combos</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#contact">Visit Us</a></li>
+  </ul>
+  <a href="tel:07003180160" class="nav-cta">Reserve</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-pattern"></div>
+  <div class="hero-arch"></div>
+  <div class="hero-arch2"></div>
+  <div class="hero-content">
+    <div class="hero-badge">Pure Vegetarian · Howrah, Kolkata</div>
+    <h1 class="hero-title">The Kkulcha<span>Hhouse Cafe</span></h1>
+    <p class="hero-subtitle">Where every kulcha tells a story</p>
+    <div class="hero-divider"></div>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="num">4.5★</div><div class="label">Rating</div></div>
+      <div class="hero-stat"><div class="num">998</div><div class="label">Reviews</div></div>
+      <div class="hero-stat"><div class="num">₹200</div><div class="label">Starts at</div></div>
+    </div>
+    <div class="hero-btns">
+      <a href="#menu" class="btn-primary">Explore Menu</a>
+      <a href="#contact" class="btn-outline">Find Us</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    scroll
+  </div>
+</section>
+
+<!-- INFO STRIP -->
+<div class="info-strip">
+  <div class="info-item">
+    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+    <span>Open till <strong>11 PM</strong> daily</span>
+  </div>
+  <div class="info-item">
+    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M12 22s-8-4.5-8-11.8A8 8 0 0 1 12 2a8 8 0 0 1 8 8.2c0 7.3-8 11.8-8 11.8z"/><circle cx="12" cy="10" r="3"/></svg>
+    <span>Dobson Rd, Babudanga, <strong>Howrah</strong></span>
+  </div>
+  <div class="info-item">
+    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.36 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.27 1h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 8a16 16 0 0 0 6 6l.46-.46a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 21 16z"/></svg>
+    <span><strong>070031 80160</strong></span>
+  </div>
+  <div class="info-item">
+    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+    <span>Delivery till <strong>11:30 PM</strong></span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-text">
+        <p class="section-eyebrow">Our Story</p>
+        <h2 class="section-title">Howrah's most <em>beloved</em> vegetarian escape</h2>
+        <div class="section-divider"></div>
+        <p>Nestled in the heart of Howrah, The Kkulcha Hhouse Cafe is a pure vegetarian haven where North Indian flavours meet a warm, intimate atmosphere. From our signature stuffed kulchas to the legendary hookah corner, every detail is crafted for an unforgettable experience.</p>
+        <p>Guests travel from across Kolkata and beyond just to savour our Amritsari kulchas, creamy Dal Makhani, and the cheese kulcha bomb — a dish that's earned a legend of its own.</p>
+        <div class="about-features">
+          <div class="feat"><div class="feat-icon">🌿</div><div class="feat-title">100% Pure Veg</div><div class="feat-desc">Entirely vegetarian menu, cooked with the freshest ingredients</div></div>
+          <div class="feat"><div class="feat-icon">💨</div><div class="feat-title">Hookah Lounge</div><div class="feat-desc">Kolkata's first Matka Hookah experience, in a private section</div></div>
+          <div class="feat"><div class="feat-icon">🎉</div><div class="feat-title">Private Events</div><div class="feat-desc">Perfect for birthdays, kitty parties & family gatherings</div></div>
+          <div class="feat"><div class="feat-icon">🕐</div><div class="feat-title">Open Late</div><div class="feat-desc">Dine in till 11 PM, delivery till 11:30 PM every day</div></div>
+        </div>
+      </div>
+      <div class="about-visual">
+        <div class="about-card">
+          <div class="about-card-title">"What our guests say"</div>
+          <div class="review-highlight">
+            One of the best restaurants for veg food. The staff and owners are amazing. If you really want good veg food, visit this place — you won't regret it.
+            <div class="review-author">— Md Zafar Khan, Local Guide</div>
+          </div>
+          <div class="review-highlight">
+            The kulchas are fresh, delicious and generously stuffed, served with flavorful chutney and creamy curd that perfectly complement the taste.
+            <div class="review-author">— Rahul Gupta, Local Guide</div>
+          </div>
+          <div class="review-highlight">
+            Amazing food and first class service! Clean and hygienic — perfect for our first night in Calcutta.
+            <div class="review-author">— Simon Davis</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section class="menu" id="menu">
+  <div class="container">
+    <div class="menu-header">
+      <p class="section-eyebrow">What We Serve</p>
+      <h2 class="section-title" style="color:var(--cream)">Our <em>Full</em> Menu</h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="menu-tabs">
+      <button class="tab active" onclick="showMenu('starters',this)">Starters</button>
+      <button class="tab" onclick="showMenu('tandoori',this)">Tandoori Bread</button>
+      <button class="tab" onclick="showMenu('rice',this)">Rice & Biryani</button>
+      <button class="tab" onclick="showMenu('chinese',this)">Chinese</button>
+      <button class="tab" onclick="showMenu('pizza',this)">Pizza & Sizzlers</button>
+      <button class="tab" onclick="showMenu('momo',this)">Momo & Italian</button>
+      <button class="tab" onclick="showMenu('rolls',this)">Rolls</button>
+      <button class="tab" onclick="showMenu('desserts',this)">Desserts</button>
+      <button class="tab" onclick="showMenu('beverages',this)">Beverages</button>
+    </div>
+
+    <div class="menu-grid">
+
+      <!-- STARTERS -->
+      <div class="menu-category active" id="cat-starters">
+        <div class="menu-section-label">Starters</div>
+        <div class="menu-item"><div><div class="item-name">Popcorn</div></div><div class="item-price">₹204</div></div>
+        <div class="menu-item"><div><div class="item-name">French Fries / Peri Peri Fries</div></div><div class="item-price">₹240</div></div>
+        <div class="menu-item"><div><div class="item-name">Italian Baked Kulcha</div></div><div class="item-price">₹303</div></div>
+        <div class="menu-item"><div><div class="item-name">Tandoori Cheese Baked Kulcha</div></div><div class="item-price">₹303</div></div>
+        <div class="menu-item"><div><div class="item-name">Punjabi Baked Kulcha</div></div><div class="item-price">₹303</div></div>
+        <div class="menu-item"><div><div class="item-name">Paneer Tikka</div></div><div class="item-price">₹303</div></div>
+        <div class="menu-item"><div><div class="item-name">Hara Bhara Kabab</div></div><div class="item-price">₹303</div></div>
+        <div class="menu-item"><div><div class="item-name">Dahi Kabab</div></div><div class="item-price">₹303</div></div>
+        <div class="menu-item"><div><div class="item-name">Amritsari Chaap</div></div><div class="item-price">₹303</div></div>
+        <div class="menu-item"><div><div class="item-name">Malai Soya Chaap</div></div><div class="item-price">₹303</div></div>
+        <div class="menu-item"><div><div class="item-name">Chilli Paneer Dry</div></div><div class="item-price">₹303</div></div>
+        <div class="menu-item"><div><div class="item-name">Chinese Bhel</div></div><div class="item-price">₹303</div></div>
+        <div class="menu-item"><div><div class="item-name">Cheese Garlic Bread</div></div><div class="item-price">₹303</div></div>
+        <div class="menu-item"><div><div class="item-name">Cheese Garlic Toast</div></div><div class="item-price">₹303</div></div>
+        <div class="menu-item"><div><div class="item-name">Chilli Mushroom Dry</div></div><div class="item-price">₹303</div></div>
+        <div class="menu-item"><div><div class="item-name">Baby Corn</div></div><div class="item-price">₹303</div></div>
+        <div class="menu-item"><div><div class="item-name">Cheese Balls</div></div><div class="item-price">₹303</div></div>
+        <div class="menu-item"><div><div class="item-name">Cheese Kulcha Bomb</div><div class="item-desc">Fan favourite – must try!</div></div><div class="item-price">₹402</div></div>
+        <div class="menu-item"><div><div class="item-name">Amritsari Kulcha Bomb</div></div><div class="item-price">₹402</div></div>
+        <div class="menu-item"><div><div class="item-name">Tomato Basil Bruschetta</div></div><div class="item-price">₹402</div></div>
+      </div>
+
+      <!-- TANDOORI BREAD -->
+      <div class="menu-category" id="cat-tandoori">
+        <div class="menu-section-label">Tandoori Bread</div>
+        <div class="menu-item"><div><div class="item-name">Tawa Roti (Plain)</div></div><div class="item-price">₹24</div></div>
+        <div class="menu-item"><div><div class="item-name">Tandoori Roti</div></div><div class="item-price">₹42</div></div>
+        <div class="menu-item"><div><div class="item-name">Butter Tandoori Roti</div></div><div class="item-price">₹51</div></div>
+        <div class="menu-item"><div><div class="item-name">Plain Naan</div></div><div class="item-price">₹51</div></div>
+        <div class="menu-item"><div><div class="item-name">Roomali Roti</div></div><div class="item-price">₹51</div></div>
+        <div class="menu-item"><div><div class="item-name">Butter Naan</div></div><div class="item-price">₹60</div></div>
+        <div class="menu-item"><div><div class="item-name">Adraki Mirchi Ki Roti</div></div><div class="item-price">₹60</div></div>
+        <div class="menu-item"><div><div class="item-name">Matar ki Roti</div></div><div class="item-price">₹60</div></div>
+        <div class="menu-item"><div><div class="item-name">Garlic Naan</div></div><div class="item-price">₹105</div></div>
+        <div class="menu-item"><div><div class="item-name">Cheese Garlic Naan</div></div><div class="item-price">₹123</div></div>
+        <div class="menu-item"><div><div class="item-name">Olive Rosemary Naan</div></div><div class="item-price">₹123</div></div>
+        <div class="menu-item"><div><div class="item-name">Amritsari Kulcha</div></div><div class="item-price">₹132</div></div>
+        <div class="menu-item"><div><div class="item-name">Cheese Chilli Kulcha</div></div><div class="item-price">₹132</div></div>
+        <div class="menu-item"><div><div class="item-name">Missi Roti / Kulcha</div></div><div class="item-price">₹132</div></div>
+        <div class="menu-item"><div><div class="item-name">Onion Garlic Kulcha</div></div><div class="item-price">₹132</div></div>
+        <div class="menu-item"><div><div class="item-name">Special Kulcha</div></div><div class="item-price">₹150</div></div>
+        <div class="menu-item"><div><div class="item-name">Matar ki Roti</div></div><div class="item-price">₹60</div></div>
+        <div class="menu-item"><div><div class="item-name">King of Cheese Naan</div></div><div class="item-price">₹303</div></div>
+        <div class="menu-item"><div><div class="item-name">★ King of Kulcha</div><div class="item-desc">Signature item</div></div><div class="item-price">₹402</div></div>
+      </div>
+
+      <!-- RICE & BIRYANI -->
+      <div class="menu-category" id="cat-rice">
+        <div class="menu-section-label">Rice & Biryani</div>
+        <div class="menu-item"><div><div class="item-name">Steamed Rice</div></div><div class="item-price">₹240</div></div>
+        <div class="menu-item"><div><div class="item-name">Jeera Rice</div></div><div class="item-price">₹303</div></div>
+        <div class="menu-item"><div><div class="item-name">Veg Pulao</div></div><div class="item-price">₹81</div></div>
+        <div class="menu-item"><div><div class="item-name">Veg Dum Biryani</div></div><div class="item-price">₹303</div></div>
+        <div class="menu-item"><div><div class="item-name">Soya Chaap Biryani</div></div><div class="item-price">₹303</div></div>
+        <div class="menu-item"><div><div class="item-name">Paneer Tikka Biryani</div></div><div class="item-price">₹303</div></div>
+        <div class="menu-section-label">Extras</div>
+        <div class="menu-item"><div><div class="item-name">Roasted Papad</div></div><div class="item-price">₹51</div></div>
+        <div class="menu-item"><div><div class="item-name">Extra Cheese</div></div><div class="item-price">₹60</div></div>
+        <div class="menu-item"><div><div class="item-name">Masala Papad</div></div><div class="item-price">₹60</div></div>
+        <div class="menu-item"><div><div class="item-name">Green Salad</div></div><div class="item-price">₹108</div></div>
+        <div class="menu-item"><div><div class="item-name">Onion Salad</div></div><div class="item-price">₹108</div></div>
+        <div class="menu-item"><div><div class="item-name">Raita / Mix Veg Raita</div></div><div class="item-price">₹150</div></div>
+      </div>
+
+      <!-- CHINESE -->
+      <div class="menu-category" id="cat-chinese">
+        <div class="menu-section-label">Chinese Rice & Noodles <span class="all-price-badge">All ₹303</span></div>
+        <div class="menu-item"><div><div class="item-name">Chilli Garlic Noodles</div></div><div class="item-price">₹303</div></div>
+        <div class="menu-item"><div><div class="item-name">Chilli Garlic Rice</div></div><div class="item-price">₹303</div></div>
+        <div class="menu-item"><div><div class="item-name">Mongolian Noodles</div></div><div class="item-price">₹303</div></div>
+        <div class="menu-item"><div><div class="item-name">Mongolian Rice</div></div><div class="item-price">₹303</div></div>
+        <div class="menu-item"><div><div class="item-name">Paneer Noodles</div></div><div class="item-price">₹303</div></div>
+        <div class="menu-item"><div><div class="item-name">Schezwan Fried Rice</div></div><div class="item-price">₹303</div></div>
+        <div class="menu-item"><div><div class="item-name">Veg Fried Rice</div></div><div class="item-price">₹303</div></div>
+        <div class="menu-item"><div><div class="item-name">Veg Hakka Noodles</div></div><div class="item-price">₹303</div></div>
+        <div class="menu-item"><div><div class="item-name">Mexican Rice</div></div><div class="item-price">₹303</div></div>
+        <div class="menu-item"><div><div class="item-name">Paneer Fried Rice</div></div><div class="item-price">₹303</div></div>
+        <div class="menu-section-label">Maggie</div>
+        <div class="menu-item"><div><div class="item-name">Masala Maggie</div></div><div class="item-price">₹160</div></div>
+        <div class="menu-item"><div><div class="item-name">Veg Maggie</div></div><div class="item-price">₹240</div></div>
+        <div class="menu-item"><div><div class="item-name">Cheese Maggie</div></div><div class="item-price">₹240</div></div>
+      </div>
+
+      <!-- PIZZA & SIZZLERS -->
+      <div class="menu-category" id="cat-pizza">
+        <div class="menu-section-label">Pizza</div>
+        <div class="menu-item"><div><div class="item-name">Six Cheese Pizza</div></div><div class="item-price">₹402</div></div>
+        <div class="menu-item"><div><div class="item-name">Margherita Pizza</div></div><div class="item-price">₹402</div></div>
+        <div class="menu-item"><div><div class="item-name">Six Topping Pizza</div></div><div class="item-price">₹402</div></div>
+        <div class="menu-section-label">Sizzlers</div>
+        <div class="menu-item"><div><div class="item-name">Chinese Sizzler</div></div><div class="item-price">₹402</div></div>
+        <div class="menu-item"><div><div class="item-name">Mexican Sizzler</div></div><div class="item-price">₹402</div></div>
+        <div class="menu-item"><div><div class="item-name">Italian Sizzler</div></div><div class="item-price">₹450</div></div>
+      </div>
+
+      <!-- MOMO & ITALIAN -->
+      <div class="menu-category" id="cat-momo">
+        <div class="menu-section-label">Momo</div>
+        <div class="menu-item"><div><div class="item-name">Veg Steam Momo</div></div><div class="item-price">₹150</div></div>
+        <div class="menu-item"><div><div class="item-name">Punjabi Tandoori Momo</div></div><div class="item-price">₹240</div></div>
+        <div class="menu-item"><div><div class="item-name">Pan Fried Veg Momo</div></div><div class="item-price">₹240</div></div>
+        <div class="menu-section-label">Italian</div>
+        <div class="menu-item"><div><div class="item-name">Mix Sauce Pasta</div></div><div class="item-price">₹402</div></div>
+        <div class="menu-item"><div><div class="item-name">Lasagne</div></div><div class="item-price">₹402</div></div>
+        <div class="menu-item"><div><div class="item-name">Veg Au Gratin</div></div><div class="item-price">₹402</div></div>
+        <div class="menu-item"><div><div class="item-name">Alfredo Pasta</div></div><div class="item-price">₹402</div></div>
+        <div class="menu-section-label">White Sauce Pasta</div>
+        <div class="menu-item"><div><div class="item-name">White Sauce Pasta</div><div class="item-desc">Crowd favourite!</div></div><div class="item-price">₹303</div></div>
+      </div>
+
+      <!-- ROLLS -->
+      <div class="menu-category" id="cat-rolls">
+        <div class="menu-section-label">Rolls <span class="all-price-badge">All ₹150</span></div>
+        <div class="menu-item"><div><div class="item-name">Malai Chaap Kathi Roll</div></div><div class="item-price">₹150</div></div>
+        <div class="menu-item"><div><div class="item-name">Paneer Tikka Masala Kathi Roll</div></div><div class="item-price">₹150</div></div>
+        <div class="menu-item"><div><div class="item-name">Soya Chaap Kathi Roll</div></div><div class="item-price">₹150</div></div>
+        <div class="menu-item"><div><div class="item-name">Tandoori Veggie Cheese Kathi Roll</div></div><div class="item-price">₹150</div></div>
+      </div>
+
+      <!-- DESSERTS -->
+      <div class="menu-category" id="cat-desserts">
+        <div class="menu-section-label">Desserts</div>
+        <div class="menu-item"><div><div class="item-name">Hot Gulab Jamun</div></div><div class="item-price">₹80</div></div>
+        <div class="menu-item"><div><div class="item-name">Hot Brownie</div></div><div class="item-price">₹105</div></div>
+        <div class="menu-item"><div><div class="item-name">Hot Brownie with Ice Cream</div></div><div class="item-price">₹132</div></div>
+        <div class="menu-item"><div><div class="item-name">Vanilla Ice Cream</div></div><div class="item-price">₹150</div></div>
+        <div class="menu-item"><div><div class="item-name">Amritsari Kulfi</div></div><div class="item-price">₹204</div></div>
+        <div class="menu-item"><div><div class="item-name">Sizzling Brownie with Ice Cream</div><div class="item-desc">Must try!</div></div><div class="item-price">₹204</div></div>
+      </div>
+
+      <!-- BEVERAGES -->
+      <div class="menu-category" id="cat-beverages">
+        <div class="menu-section-label">Beverages</div>
+        <div class="menu-item"><div><div class="item-name">Mineral Water</div></div><div class="item-price">₹33</div></div>
+        <div class="menu-item"><div><div class="item-name">Chai (Masala / Kesariya)</div></div><div class="item-price">₹60</div></div>
+        <div class="menu-item"><div><div class="item-name">Black Tea</div></div><div class="item-price">₹60</div></div>
+        <div class="menu-item"><div><div class="item-name">Cold Drink (Can)</div></div><div class="item-price">₹105</div></div>
+        <div class="menu-item"><div><div class="item-name">Hot Coffee</div></div><div class="item-price">₹105</div></div>
+        <div class="menu-item"><div><div class="item-name">Cold Coffee</div></div><div class="item-price">₹150</div></div>
+        <div class="menu-item"><div><div class="item-name">Masala Thumps Up</div></div><div class="item-price">₹150</div></div>
+        <div class="menu-item"><div><div class="item-name">Virgin Mojito</div></div><div class="item-price">₹150</div></div>
+        <div class="menu-item"><div><div class="item-name">Lemon Soda</div></div><div class="item-price">₹150</div></div>
+        <div class="menu-item"><div><div class="item-name">Cold Coffee with Ice Cream</div></div><div class="item-price">₹220</div></div>
+        <div class="menu-item"><div><div class="item-name">Strawberry Shake</div></div><div class="item-price">₹222</div></div>
+        <div class="menu-item"><div><div class="item-name">Chocolate Shake</div></div><div class="item-price">₹222</div></div>
+        <div class="menu-item"><div><div class="item-name">Oreo Shake</div></div><div class="item-price">₹222</div></div>
+        <div class="menu-item"><div><div class="item-name">Kitkat Shake</div></div><div class="item-price">₹222</div></div>
+        <div class="menu-item"><div><div class="item-name">Blueberry Mojito</div></div><div class="item-price">₹150</div></div>
+        <div class="menu-item"><div><div class="item-name">Red Bull</div></div><div class="item-price">₹222</div></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SPECIALS / COMBOS -->
+<section class="specials" id="specials">
+  <div class="container">
+    <p class="section-eyebrow">Best Value</p>
+    <h2 class="section-title">Special <em>Combos</em></h2>
+    <div class="section-divider"></div>
+    <div class="combos-grid">
+      <div class="combo-card">
+        <div class="combo-header">
+          <div class="combo-name">Indian Special Combo</div>
+          <div class="combo-price">₹402</div>
+        </div>
+        <div class="combo-body">
+          <ul class="combo-items">
+            <li>Kadai Paneer + Dal Makhani + Masala Kulcha</li>
+            <li>Veg Pulao + Pizza + Italian Pasta + Papad</li>
+            <li>Dal Makhani + Paneer Butter Masala + Kulcha + Paneer Parantha</li>
+          </ul>
+        </div>
+      </div>
+      <div class="combo-card">
+        <div class="combo-header">
+          <div class="combo-name">Indian Combo</div>
+          <div class="combo-price">From ₹303</div>
+        </div>
+        <div class="combo-body">
+          <ul class="combo-items">
+            <li>Amritsari Kulcha with Chole — ₹303</li>
+            <li>Onion Garlic Kulcha + Paneer Tikka Masala — ₹303</li>
+            <li>Kulcha + Kulcha + Paneer Butter Masala — ₹303</li>
+            <li>Cheese Kulcha + Paneer Tikka Masala — ₹303</li>
+          </ul>
+        </div>
+      </div>
+      <div class="combo-card">
+        <div class="combo-header">
+          <div class="combo-name">Chinese Combo</div>
+          <div class="combo-price">₹303</div>
+        </div>
+        <div class="combo-body">
+          <ul class="combo-items">
+            <li>Veg Hakka Noodles & Chilli Paneer</li>
+            <li>Veg Fried Rice & Veg Manchurian</li>
+            <li>Veg Hakka Noodles & Veg Manchurian Gravy</li>
+            <li>Chilli Mushroom Gravy & Chilli Garlic Noodles</li>
+          </ul>
+        </div>
+      </div>
+      <div class="combo-card">
+        <div class="combo-header">
+          <div class="combo-name">Indian Thali</div>
+          <div class="combo-price">₹240</div>
+        </div>
+        <div class="combo-body">
+          <ul class="combo-items">
+            <li>For Parcel only</li>
+            <li>Complete balanced vegetarian thali</li>
+            <li>Ideal for lunch / takeaway</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOOKAH SECTION -->
+<div class="hookah-section">
+  <div class="hookah-bg"></div>
+  <div class="hookah-content">
+    <p class="section-eyebrow">Experience</p>
+    <h2 class="section-title" style="color:var(--cream);font-family:'Playfair Display',serif">Kolkata's First<br><em style="color:var(--gold)">Matka Hookah</em></h2>
+    <p>Unwind in our private hookah lounge — a completely separate section so non-smokers dine comfortably. Try our signature Matka Hookah in flavours like Kiwi, Blueberry and more. The perfect end to a great meal.</p>
+    <div class="hookah-tags">
+      <span class="hookah-tag">Private Section</span>
+      <span class="hookah-tag">Matka Hookah</span>
+      <span class="hookah-tag">Multiple Flavours</span>
+      <span class="hookah-tag">Best in Howrah</span>
+      <span class="hookah-tag">Combo Available</span>
+    </div>
+  </div>
+</div>
+
+<!-- REVIEWS -->
+<section class="reviews-section" id="reviews">
+  <div class="container">
+    <div class="reviews-header">
+      <div>
+        <p class="section-eyebrow">Guest Voices</p>
+        <h2 class="section-title" style="color:var(--cream)">What people <em>love</em></h2>
+      </div>
+      <div class="overall-rating">
+        <div class="rating-big">4.5</div>
+        <div class="rating-details">
+          <div class="stars">★★★★½</div>
+          <div class="count">998 Google Reviews</div>
+        </div>
+      </div>
+    </div>
+    <div class="reviews-grid">
+      <div class="review-card">
+        <div class="review-top">
+          <div><div class="reviewer-name">Md Zafar Khan</div><div class="reviewer-meta">Local Guide · 4 months ago</div></div>
+          <div class="review-stars">★★★★★</div>
+        </div>
+        <p class="review-text">One of the best restaurants for veg food. I stay near Park Street and have visited hundreds of restaurants — but this is different. The staff and owners are amazing.</p>
+        <span class="review-tag">Must Visit</span>
+      </div>
+      <div class="review-card">
+        <div class="review-top">
+          <div><div class="reviewer-name">Ankita Nag</div><div class="reviewer-meta">Local Guide · 5 months ago</div></div>
+          <div class="review-stars">★★★★★</div>
+        </div>
+        <p class="review-text">Kolkata just got its first Matka Hookah experience, and it's at The Kkulcha Hhouse — a truly unique experience you have to try!</p>
+        <span class="review-tag">Hookah</span>
+      </div>
+      <div class="review-card">
+        <div class="review-top">
+          <div><div class="reviewer-name">Koushani Mukherjee</div><div class="reviewer-meta">Local Guide · 1 year ago</div></div>
+          <div class="review-stars">★★★★★</div>
+        </div>
+        <p class="review-text">Good ambience, wonderful behaviour from Mr. Sanjib Roy. Ordered paneer kulcha, malai kofta, paneer butter masala and peas pulao — everything was very tasty. Will come again!</p>
+        <span class="review-tag">Family Dinner</span>
+      </div>
+      <div class="review-card">
+        <div class="review-top">
+          <div><div class="reviewer-name">Simon Davis</div><div class="reviewer-meta">1 year ago · Dinner</div></div>
+          <div class="review-stars">★★★★★</div>
+        </div>
+        <p class="review-text">Amazing food and first class service! Clean and hygienic — perfect for our first night in Calcutta. Thank you!</p>
+        <span class="review-tag">Hygiene</span>
+      </div>
+      <div class="review-card">
+        <div class="review-top">
+          <div><div class="reviewer-name">Rahul Gupta</div><div class="reviewer-meta">Local Guide · 9 months ago</div></div>
+          <div class="review-stars">★★★★★</div>
+        </div>
+        <p class="review-text">A cozy and welcoming place. Their kulchas are fresh, delicious and generously stuffed, served with flavorful chutney and creamy curd.</p>
+        <span class="review-tag">Kulcha</span>
+      </div>
+      <div class="review-card">
+        <div class="review-top">
+          <div><div class="reviewer-name">Adarsh Agarwal</div><div class="reviewer-meta">8 months ago</div></div>
+          <div class="review-stars">★★★★★</div>
+        </div>
+        <p class="review-text">Super best hookah and food. Awesome ambience. Best staff and service.</p>
+        <span class="review-tag">Hookah Cafe</span>
+      </div>
+      <div class="review-card">
+        <div class="review-top">
+          <div><div class="reviewer-name">Ruchi Agarwal</div><div class="reviewer-meta">Local Guide · 5 months ago</div></div>
+          <div class="review-stars">★★★★★</div>
+        </div>
+        <p class="review-text">The ambiance is so cozy and welcoming. The soft lighting and comfortable seating made it perfect for a relaxed evening.</p>
+        <span class="review-tag">Ambience</span>
+      </div>
+      <div class="review-card">
+        <div class="review-top">
+          <div><div class="reviewer-name">Tanmay Agrawal</div><div class="reviewer-meta">1 year ago · Lunch</div></div>
+          <div class="review-stars">★★★★★</div>
+        </div>
+        <p class="review-text">The food quality, quantity, taste — all so good and the staff was so sweet and helpful. We came from Kolkata to Howrah just to try their food. Lovely experience.</p>
+        <span class="review-tag">Worth the Trip</span>
+      </div>
+      <div class="review-card">
+        <div class="review-top">
+          <div><div class="reviewer-name">Rashmi Soni</div><div class="reviewer-meta">1 year ago</div></div>
+          <div class="review-stars">★★★★★</div>
+        </div>
+        <p class="review-text">White Sauce Pasta was creamy and flavorful, while the Chinese Sizzler sizzled with perfection. Great value for money, friendly staff and cozy atmosphere.</p>
+        <span class="review-tag">Pasta & Sizzler</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="container">
+    <div class="contact-grid">
+      <div>
+        <p class="section-eyebrow">Find Us</p>
+        <h2 class="section-title">Visit the <em>Cafe</em></h2>
+        <div class="section-divider"></div>
+        <div class="pure-veg-badge"><div class="veg-dot"></div>100% Pure Vegetarian</div>
+        <div class="contact-info">
+          <div class="contact-item">
+            <div class="contact-icon">
+              <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M12 22s-8-4.5-8-11.8A8 8 0 0 1 12 2a8 8 0 0 1 8 8.2c0 7.3-8 11.8-8 11.8z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <div><div class="contact-label">Address</div><div class="contact-value">Ground Floor, Ajmer Mansion, 28/3, Dobson Rd,<br>Babudanga, Howrah, West Bengal 711101</div></div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">
+              <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.36 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.27 1h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 8a16 16 0 0 0 6 6l.46-.46a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 21 16z"/></svg>
+            </div>
+            <div><div class="contact-label">Reservations</div><div class="contact-value"><a href="tel:07003180160" style="color:var(--deep);text-decoration:none;font-weight:600">070031 80160</a></div></div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">
+              <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <div><div class="contact-label">Hours</div><div class="contact-value">Open Daily · Closes 11 PM<br>Delivery Available till 11:30 PM</div></div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">
+              <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+            </div>
+            <div><div class="contact-label">Price Range</div><div class="contact-value">₹200 – ₹1,200 per person<br><span style="font-size:0.8rem;color:var(--text-muted)">Reported by 269 guests</span></div></div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">
+              <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+            </div>
+            <div><div class="contact-label">Instagram</div><div class="contact-value"><a href="https://www.instagram.com/thekkulchahhouse" target="_blank" style="color:var(--deep);text-decoration:none;font-weight:600">@thekkulchahhouse</a></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="map-placeholder">
+        <div class="map-inner">
+          <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M12 22s-8-4.5-8-11.8A8 8 0 0 1 12 2a8 8 0 0 1 8 8.2c0 7.3-8 11.8-8 11.8z"/><circle cx="12" cy="10" r="3"/></svg>
+          <p>Ground Floor, Ajmer Mansion<br>28/3 Dobson Rd, Babudanga<br>Howrah 711101</p>
+          <a href="https://maps.google.com/?q=The+Kkulcha+Hhouse+Cafe+Howrah" target="_blank">Open in Google Maps ↗</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">The Kkulcha Hhouse Cafe</div>
+  <div class="footer-tagline">Pure Vegetarian · Howrah, Kolkata</div>
+  <div class="footer-links">
+    <a href="#about">About</a>
+    <a href="#menu">Menu</a>
+    <a href="#specials">Combos</a>
+    <a href="#reviews">Reviews</a>
+    <a href="#contact">Contact</a>
+    <a href="tel:07003180160">070031 80160</a>
+    <a href="https://www.instagram.com/thekkulchahhouse" target="_blank">📸 Instagram</a>
+  </div>
+  <div class="footer-divider"></div>
+  <div class="footer-copy">© 2024 The Kkulcha Hhouse Cafe · All rights reserved · Dobson Rd, Babudanga, Howrah</div>
+</footer>
+
+<script>
+function showMenu(cat, btn) {
+  document.querySelectorAll('.menu-category').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(el => el.classList.remove('active'));
+  document.getElementById('cat-' + cat).classList.add('active');
+  btn.classList.add('active');
+}
+</script>
+</body>
+</html>
